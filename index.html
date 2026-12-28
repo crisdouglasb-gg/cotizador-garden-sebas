@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#1a1f29" />
+  <title>Garden by Douglas — Cotizador</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #d9dee6;
+      --panel: #f7f8fa;
+      --card-dark: #252b36;
+      --card-dark-2: #1d222b;
+      --ink: #141820;
+      --ink-soft: #5b6472;
+      --line: #e2e6ed;
+      --line-dark: #374050;
+      --red: #c8102e;
+      --red-dark: #940920;
+      --red-glow: rgba(200, 16, 46, 0.16);
+      --font: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      font-family: var(--font);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+
+    /* CABECERA PRINCIPAL */
+    .hero {
+      background: linear-gradient(135deg, #1a1f29 0%, #2c1319 58%, var(--red-dark) 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 22px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      border-bottom: 4px solid var(--red);
+      box-shadow: 0 12px 28px rgba(20, 24, 32, 0.18);
+    }
+
+    .badge-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffd6dd;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(24px, 4.5vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .hero-sub {
+      margin: 6px 0 0;
+      color: #d6dde8;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .hero-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 14px;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* PANELES DE SECCIÓN */
+    .card-section {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      margin-top: 18px;
+      box-shadow: 0 6px 20px rgba(20, 24, 32, 0.06);
+    }
+
+    .section-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-title-row .dot {
+      width: 6px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--red);
+      flex-shrink: 0;
+    }
+
+    .section-title-row h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+
+    /* GRILLA RESPONSIVE GLOBAL (PC / TABLET / CEL) */
+    .grid-inputs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-inputs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .grid-inputs {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 18px;
+      }
+      .hero-pill {
+        width: 100%;
+        text-align: center;
+      }
+      .card-section {
+        padding: 16px;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      background: #ffffff;
+      color: var(--ink);
+      border: 1.5px solid #cfd6e0;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 15px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--red);
+      box-shadow: 0 0 0 4px var(--red-glow);
+    }
+
+    .combo {
+      display: flex;
+      gap: 8px;
+    }
+
+    .combo select {
+      width: 90px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .switch-box {
+      display: flex !important;
+      align-items: center;
+      gap: 12px;
+      background: #ffffff;
+      border: 1.5px solid #cfd6e0;
+      border-radius: 12px;
+      padding: 10px 14px;
+      cursor: pointer;
+      min-height: 46px;
+      text-transform: none !important;
+      letter-spacing: 0 !important;
+      user-select: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .switch-box:has(input:checked) {
+      border-color: var(--red);
+      background: rgba(200, 16, 46, 0.05);
+    }
+
+    .switch-box input {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--red);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .switch-box strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .switch-box small {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-soft);
+    }
+
+    /* TARJETAS DE PLANES (GRIS OSCURO SUAVE) */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 960px) {
+      .plans-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .plans-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .plan-box {
+      background: var(--card-dark);
+      color: #f1f4f9;
+      border: 1px solid var(--line-dark);
+      border-top: 5px solid var(--red);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 10px 24px rgba(20, 24, 32, 0.15);
+    }
+
+    .plan-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .plan-name {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .plan-pill {
+      background: rgba(200, 16, 46, 0.25);
+      color: #ff9eb0;
+      border: 1px solid rgba(255, 158, 176, 0.35);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .cuota-banner {
+      background: var(--card-dark-2);
+      border: 1px solid #444f63;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .cuota-banner .kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #ff9eb0;
+      margin-bottom: 6px;
+    }
+
+    .cuota-banner .main-usd {
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cuota-banner .sub-gs {
+      font-size: 14px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rows-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .data-row {
+      background: rgba(255, 255, 255, 0.045);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .data-row .lbl {
+      font-size: 13px;
+      color: #c5cedb;
+      font-weight: 600;
+    }
+
+    .data-row .vals {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .data-row .usd {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .data-row .gs {
+      display: block;
+      font-size: 12px;
+      color: #9fb0c7;
+    }
+
+    .benefits-box {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line-dark);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .benefit-chip {
+      font-size: 12px;
+      font-weight: 600;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+
+    .warn-box {
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* BOTÓN COPIAR */
+    .actions-bar {
+      margin-top: 20px;
+    }
+
+    .btn-copy {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 16px 22px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(200, 16, 46, 0.25);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .btn-copy:hover {
+      filter: brightness(1.07);
+    }
+
+    .btn-copy:active {
+      transform: scale(0.99);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <span class="badge-tag">🚗 Financiación Grupo Garden</span>
+        <h1 class="hero-title">Garden by Cristhian Douglas</h1>
+        <p class="hero-sub">Cotizador rápido · Multi-moneda · PC, Tablet y Celular</p>
+      </div>
+      <div class="hero-pill" id="tcBadge">💱 TC: 6.200 Gs.</div>
+    </header>
+
+    <section class="card-section">
+      <div class="section-title-row">
+        <span class="dot"></span>
+        <h2>1. Parámetros de Cálculo</h2>
+      </div>
+
+      <div class="grid-inputs">
+        <div class="field">
+          <label for="tc">💱 Cambio del día (Gs./USD)</label>
+          <input type="text" inputmode="numeric" id="tc" value="6.200" />
+        </div>
+
+        <div class="field">
+          <label for="precio">🏷️ Precio del vehículo</label>
+          <div class="combo">
+            <input type="text" inputmode="decimal" id="precio" value="37.656" />
+            <select id="monedaPrecio">
+              <option value="USD">USD</option>
+              <option value="PYG">Gs.</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="entrega">💵 Entrega inicial (opcional)</label>
+          <div class="combo">
+            <input type="text" inputmode="decimal" id="entrega" placeholder="Auto 10% / 15%" />
+            <select id="monedaEntrega">
+              <option value="USD">USD</option>
+              <option value="PYG">Gs.</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="bono">🎁 Bono / Descuento</label>
+          <div class="combo">
+            <input type="text" inputmode="decimal" id="bono" value="0" />
+            <select id="monedaBono">
+              <option value="USD">USD</option>
+              <option value="PYG">Gs.</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="destinoBono">🎯 Aplicar bono a</label>
+          <select id="destinoBono">
+            <option value="cuotas">Cuotas mensuales</option>
+            <option value="refuerzos">Refuerzos anuales</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>⚙️ Opciones del plan</label>
+          <label class="switch-box" for="conRefuerzos">
+            <input type="checkbox" id="conRefuerzos" checked />
+            <span>
+              <strong>📌 Incluir refuerzos anuales</strong>
+              <small>Si lo apagas, pasan a las cuotas</small>
+            </span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="card-section">
+      <div class="section-title-row">
+        <span class="dot"></span>
+        <h2>2. Planes Generados</h2>
+      </div>
+
+      <div id="resultados" class="plans-grid"></div>
+
+      <div class="actions-bar">
+        <button id="btnCopiar" class="btn-copy">📋 Copiar planes para WhatsApp</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

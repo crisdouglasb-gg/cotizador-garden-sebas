@@ -1,0 +1,8 @@
+{
+  "name": "Garden by Douglas",
+  "short_name": "Garden",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#d9dee6",
+  "theme_color": "#1a1f29"
+}
